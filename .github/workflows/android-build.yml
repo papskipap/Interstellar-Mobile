@@ -60,6 +60,16 @@ jobs:
 
       - name: Generate APK
         run: |
+          set -e
+
+          # Copy application data into Android package assets
+          for folder in data landscapes nebulae skycultures stars textures translations; do
+            mkdir -p "android/assets/$folder"
+            cp -a "mobileData/$folder/." "android/assets/$folder/"
+          done
+
+          test -f android/assets/data/ssystem_major.ini
+
           mkdir -p android-build/libs/armeabi-v7a
           cp libstellariumMobile_armeabi-v7a.so android-build/libs/armeabi-v7a/
 
@@ -67,6 +77,13 @@ jobs:
           test -n "$SETTINGS"
 
           androiddeployqt --input "$SETTINGS" --output android-build --android-platform android-29 --gradle --release
+
+          # Verify required assets are packaged in APK
+          APK=$(find android-build -type f -name '*unsigned.apk' -print -quit)
+          test -n "$APK"
+
+          unzip -Z1 "$APK" > "$RUNNER_TEMP/apk-files.txt"
+          grep -Fxq "assets/data/ssystem_major.ini" "$RUNNER_TEMP/apk-files.txt"
 
       - name: Sign APK
         env:
