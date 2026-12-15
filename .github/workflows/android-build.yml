@@ -16,11 +16,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup Java
+      - name: Setup Java 17 (Android SDK)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -28,6 +28,12 @@ jobs:
       - name: Install Android components
         run: |
           sdkmanager "platform-tools" "platforms;android-29" "build-tools;28.0.3" "ndk;21.3.6528147"
+
+      - name: Setup Java 8 (Qt/Gradle build)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
