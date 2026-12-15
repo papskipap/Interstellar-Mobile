@@ -68,9 +68,37 @@ jobs:
 
           androiddeployqt --input "$SETTINGS" --output android-build --android-platform android-29 --gradle --release
 
+      - name: Sign APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/interstellar-release.p12"
+
+          APK=$(find android-build -type f -name '*unsigned.apk' -print -quit)
+          test -n "$APK"
+
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/28.0.3"
+
+          "$BUILD_TOOLS/zipalign" -f -v 4 "$APK" "$RUNNER_TEMP/interstellar-aligned.apk"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/interstellar-release.p12" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out android-build/Interstellar-Mobile-signed.apk \
+            "$RUNNER_TEMP/interstellar-aligned.apk"
+
+          "$BUILD_TOOLS/apksigner" verify --verbose android-build/Interstellar-Mobile-signed.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Interstellar-Mobile-APK
-          path: android-build/**/*.apk
+          path: android-build/Interstellar-Mobile-signed.apk
           if-no-files-found: error
