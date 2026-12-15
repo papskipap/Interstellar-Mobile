@@ -1,3 +1,4 @@
+
 name: Build Interstellar Mobile APK
 
 on:
@@ -59,8 +60,12 @@ jobs:
 
       - name: Generate APK
         run: |
+          mkdir -p android-build/libs/armeabi-v7a
+          cp libstellariumMobile_armeabi-v7a.so android-build/libs/armeabi-v7a/
+
           SETTINGS=$(find . -maxdepth 3 -name 'android-*-deployment-settings.json' -print -quit)
           test -n "$SETTINGS"
+
           androiddeployqt --input "$SETTINGS" --output android-build --android-platform android-29 --gradle --release
 
       - name: Upload APK
