@@ -18,12 +18,39 @@
  */
 
 import QtQuick 2.2
+import QtMultimedia 5.12
+import Qt.labs.settings 1.0
 import Stellarium 1.0
 
 Item {
 	id: root
 	property string mode: "DEFAULT" // DEFAULT | TIME | QUICKBAR | DIALOGS | SETTINGS
 	property bool isKindle : stellarium.model.indexOf("Amazon") !== -1
+	property alias backgroundMusicEnabled: appSettings.backgroundMusicEnabled
+
+	Settings {
+		id: appSettings
+		category: "audio"
+		property bool backgroundMusicEnabled: true
+		onBackgroundMusicEnabledChanged: applyBackgroundMusicSetting()
+	}
+
+	Audio {
+		id: bgMusic
+		source: "file:///android_asset/audio/snowfall.ogg"
+		loops: Audio.Infinite
+		volume: 0.6
+	}
+
+	function applyBackgroundMusicSetting() {
+		if (appSettings.backgroundMusicEnabled) { bgMusic.play() } else { bgMusic.stop() }
+	}
+
+	Component.onCompleted: {
+		applyBackgroundMusicSetting()
+	}
+
+
 
 	function jdToDate(jd) {
 		var unix_time = (jd - 2440587.5) * 86400

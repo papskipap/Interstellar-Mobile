@@ -28,6 +28,7 @@ Item {
 	property bool selected: false
 	property bool enabled: true
 	property alias action: stelAction.action
+	property bool actionChecked: false
 	property string setting
 	signal clicked;
 
@@ -104,7 +105,7 @@ Item {
 	StelCheckBox {
 		id: checkboxElem
 		visible: root.checkbox
-        checked: stelAction.checked
+		checked: (root.action !== "") ? stelAction.checked : root.actionChecked
 		anchors {
 			right: parent.right
 			margins: rootStyle.margin

@@ -47,6 +47,14 @@ StelDialog {
 			page: "LandscapesDialog.qml"
 		}
 		ListElement {
+			title: QT_TR_NOOP("Sensor")
+			page: "SensorsSettings.qml"
+		}
+		ListElement {
+			title: QT_TR_NOOP("Background Music")
+			page: "MusicSettings.qml"
+		}
+		ListElement {
 			title: QT_TR_NOOP("Location")
 			page: "LocationDialog.qml"
         }

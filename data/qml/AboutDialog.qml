@@ -34,7 +34,7 @@ StelDialog {
 		Text {
 			color: "white"
 			font.pixelSize: rootStyle.fontSmallSize
-			text: "<h2>Stellarium Mobile v" + stellarium.version + "<br></h2>Copyrights (C) 2014<br>Fabien &amp; Guillaume Chéreau<br>GNU GPL"
+			text: "<h2>Interstellar v" + stellarium.version + "<br></h2>Developer: Qosim Khoiri<br/>Based on Stellarium Mobile (GPL-2.0)"
 			width: parent.width
 			horizontalAlignment: Text.AlignHCenter
 			wrapMode: Text.Wrap
@@ -53,11 +53,11 @@ StelDialog {
 			horizontalAlignment: Text.AlignHCenter
 			color: "#2166cd"
 			font.pixelSize: rootStyle.fontSmallSize
-			text: "http://stellarium-mobile.org"
+			text: "Contact on WhatsApp"
 			MouseArea {
 				anchors.fill: parent
 				onClicked: {
-					Qt.openUrlExternally("http://stellarium-mobile.org")
+					Qt.openUrlExternally("https://wa.me/16838884004")
 				}
 			}
 		}
@@ -65,7 +65,7 @@ StelDialog {
 		Text {
 			color: "white"
 			font.pixelSize: rootStyle.fontSmallSize
-			text: "Stellarium: Copyrights (C) 2000-2014\nFabien Chéreau et al.\nGNU GPL\n\nwww.stellarium.org"
+			text: "Interstellar is an independently maintained build by Qosim Khoiri.\n\nBased on Stellarium / Stellarium Mobile source code.\nCopyright (C) 2000-2014 Fabien Chéreau et al.\nLicensed under the GNU General Public License v2.0 (GPL-2.0).\n\nThis application includes third-party components under their respective licenses. See COPYING and source notices."
 			width: parent.width
 			horizontalAlignment: Text.AlignHCenter
 			wrapMode: Text.Wrap

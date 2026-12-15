@@ -10,7 +10,7 @@ INCLUDEPATH += \
 	src/core/planetsephems src/scripting
 
 TEMPLATE = app
-QT += network gui sensors qml quick positioning concurrent widgets
+QT += network gui sensors qml quick positioning concurrent widgets multimedia
 
 android {
 	QT += androidextras
@@ -41,7 +41,7 @@ android {
 	ANDROID_PACKAGE = org.ultrapre.stellariummobile
         ANDROID_MINIMUM_VERSION = 26
         ANDROID_TARGET_VERSION = 26
-	ANDROID_APP_NAME = Stellarium Mobile
+	ANDROID_APP_NAME = Interstellar
 
 	data_dir.source = mobileData/data
 	data_dir.path = data
@@ -370,6 +370,8 @@ OTHER_FILES += \
 	data/qml/LocationCityPicker.qml \
 	data/qml/LocationDialog.qml \
 	data/qml/LocationMap.qml \
+	data/qml/MusicSettings.qml \
+	data/qml/SensorsSettings.qml \
 	data/qml/main.qml \
 	data/qml/QuickBar.qml \
 	data/qml/SearchInput.qml \

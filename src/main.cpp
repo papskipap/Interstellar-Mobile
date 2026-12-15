@@ -124,7 +124,7 @@ int main(int argc, char **argv)
     setenv("QSG_RENDER_LOOP", "basic", 1);
 #endif
 
-	QCoreApplication::setApplicationName("Stellarium Mobile");
+	QCoreApplication::setApplicationName("Interstellar");
 	QCoreApplication::setApplicationVersion(StelUtils::getApplicationVersion());
 	QCoreApplication::setOrganizationDomain("stellarium.org");
 	QCoreApplication::setOrganizationName("stellarium");
@@ -320,7 +320,7 @@ int main(int argc, char **argv)
 	if (!QGLFormat::hasOpenGL())
 	{
 		qWarning() << "Oops... This system does not support OpenGL.";
-		QMessageBox::warning(0, "Stellarium", q_("This system does not support OpenGL."));
+		QMessageBox::warning(0, "Interstellar", q_("This system does not support OpenGL."));
 		app.quit();
 	}
 #endif
