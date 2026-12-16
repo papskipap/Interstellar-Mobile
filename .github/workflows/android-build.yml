@@ -53,6 +53,26 @@ jobs:
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/21.3.6528147" >> "$GITHUB_ENV"
 
+      - name: Diagnose Qt QML modules
+        run: |
+          QT_QML="$GITHUB_WORKSPACE/Qt/Qt/5.14.2/android/qml"
+
+          echo "=== QML MODULE DIRECTORIES ==="
+          find "$QT_QML" -maxdepth 3 -type f \
+            \( -name qmldir -o -name '*.so' \) \
+            | grep -E 'QtQuick|QtMultimedia|labs/settings' \
+            | sort | head -200 || true
+
+          echo "=== REQUIRED MODULE DIRECTORIES ==="
+          for d in QtQuick QtQuick.2 QtMultimedia Qt/labs/settings; do
+            if [ -d "$QT_QML/$d" ]; then
+              echo "FOUND: $d"
+              find "$QT_QML/$d" -maxdepth 2 -type f | head -20
+            else
+              echo "MISSING: $d"
+            fi
+          done
+
       - name: Compile Interstellar
         run: |
           qmake -r -spec android-clang stellariumMobile.pro ANDROID_ABIS=armeabi-v7a
