@@ -116,6 +116,13 @@ jobs:
 
           androiddeployqt --verbose --input "$SETTINGS" --output android-build --android-platform android-29 --qmldir data/qml --gradle --release
 
+          echo "=== DEPLOYED QML PLUGINS ==="
+          find android-build -type f \
+            \( -name '*.so' -o -name qmldir -o -name plugins.qmltypes \) \
+            | grep -Ei 'qml|QtQuick|QtMultimedia|settings|quick2|multimedia' \
+            | sort || true
+          echo "=== END DEPLOYED QML PLUGINS ==="
+
           # Verify required assets are packaged in APK
           APK=$(find android-build -type f -name '*unsigned.apk' -print -quit)
           test -n "$APK"
