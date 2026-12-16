@@ -104,7 +104,17 @@ jobs:
           echo "=== QML PLUGINS IN SETTINGS ==="
           grep -niE 'qml|QtQuick|QtMultimedia|settings|import' "$SETTINGS" || true
 
-          androiddeployqt --input "$SETTINGS" --output android-build --android-platform android-29 --qmldir data/qml --gradle --release
+          echo "=== DIRECT QML IMPORT SCANNER ==="
+          QT_ROOT_DIR="$GITHUB_WORKSPACE/Qt/Qt/5.14.2/android"
+          QT_QML="$QT_ROOT_DIR/qml"
+          QML_SCANNER=$(find "$GITHUB_WORKSPACE/Qt" -type f -name qmlimportscanner -perm -u+x -print -quit)
+          test -n "$QML_SCANNER"
+          test -x "$QML_SCANNER"
+          "$QML_SCANNER" -rootPath "$GITHUB_WORKSPACE" -importPath "$QT_QML" -qrcFiles data/mainRes.qrc > "$RUNNER_TEMP/qml-imports.json"
+          python3 -m json.tool "$RUNNER_TEMP/qml-imports.json"
+          echo "=== END DIRECT QML SCANNER ==="
+
+          androiddeployqt --verbose --input "$SETTINGS" --output android-build --android-platform android-29 --qmldir data/qml --gradle --release
 
           # Verify required assets are packaged in APK
           APK=$(find android-build -type f -name '*unsigned.apk' -print -quit)
