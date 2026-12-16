@@ -45,7 +45,7 @@ jobs:
           target: android
           arch: android
           host: linux
-          dir: ${{ github.workspace }}/Qt
+          dir: ${{ runner.temp }}/Qt
           install-deps: 'false'
 
       - name: Configure environment
@@ -55,7 +55,7 @@ jobs:
 
       - name: Diagnose Qt QML modules
         run: |
-          QT_QML="$GITHUB_WORKSPACE/Qt/Qt/5.14.2/android/qml"
+          QT_QML="$RUNNER_TEMP/Qt/Qt/5.14.2/android/qml"
 
           echo "=== QML MODULE DIRECTORIES ==="
           find "$QT_QML" -maxdepth 3 -type f \
@@ -105,9 +105,9 @@ jobs:
           grep -niE 'qml|QtQuick|QtMultimedia|settings|import' "$SETTINGS" || true
 
           echo "=== DIRECT QML IMPORT SCANNER ==="
-          QT_ROOT_DIR="$GITHUB_WORKSPACE/Qt/Qt/5.14.2/android"
+          QT_ROOT_DIR="$RUNNER_TEMP/Qt/Qt/5.14.2/android"
           QT_QML="$QT_ROOT_DIR/qml"
-          QML_SCANNER=$(find "$GITHUB_WORKSPACE/Qt" -type f -name qmlimportscanner -perm -u+x -print -quit)
+          QML_SCANNER=$(find "$RUNNER_TEMP/Qt" -type f -name qmlimportscanner -perm -u+x -print -quit)
           test -n "$QML_SCANNER"
           test -x "$QML_SCANNER"
           "$QML_SCANNER" -rootPath "$GITHUB_WORKSPACE" -importPath "$QT_QML" -qrcFiles data/mainRes.qrc > "$RUNNER_TEMP/qml-imports.json"
