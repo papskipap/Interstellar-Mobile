@@ -96,6 +96,14 @@ jobs:
           SETTINGS=$(find . -maxdepth 3 -name 'android-*-deployment-settings.json' -print -quit)
           test -n "$SETTINGS"
 
+          echo "=== DEPLOYMENT SETTINGS FILE ==="
+          echo "$SETTINGS"
+          echo "=== DEPLOYMENT SETTINGS JSON ==="
+          python3 -m json.tool "$SETTINGS"
+
+          echo "=== QML PLUGINS IN SETTINGS ==="
+          grep -niE 'qml|QtQuick|QtMultimedia|settings|import' "$SETTINGS" || true
+
           androiddeployqt --input "$SETTINGS" --output android-build --android-platform android-29 --qmldir data/qml --gradle --release
 
           # Verify required assets are packaged in APK
