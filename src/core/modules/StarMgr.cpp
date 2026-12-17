@@ -1001,7 +1001,7 @@ void StarMgr::draw(StelCore* core)
 		for (GeodesicSearchBorderIterator it1(*geodesic_search_result,z->level);(zone = it1.next()) >= 0;)
 			z->draw(&sPainter, zone, false, rcmag_table, limitMagIndex, core, maxMagStarName,names_brightness, viewportCaps, withAberration, vel, withParallax, diffPos, withCommonNameI18n);
 		// always check the last zone because it is a global zone
-		z->draw(&sPainter, (StelGeodesicGrid::nrOfZones(z->level) - 1), false, rcmag_table, limitMagIndex, core, maxMagStarName, names_brightness, viewportCaps, withAberration, vel, withParallax, diffPos, withCommonNameI18n);
+		z->draw(&sPainter, StelGeodesicGrid::nrOfZones(z->level), false, rcmag_table, limitMagIndex, core, maxMagStarName, names_brightness, viewportCaps, withAberration, vel, withParallax, diffPos, withCommonNameI18n);
 	}
 	exit_loop:
 
@@ -1087,7 +1087,7 @@ QList<StelObjectP > StarMgr::searchAround(const Vec3d& vv, double limFov, const 
 			//qDebug() << " " << zone;
 		}
 		// always search the last zone because it is a global zone
-		z->searchAround(core, (StelGeodesicGrid::nrOfZones(z->level) - 1), v, withParallax, diffPos, f, result);
+		z->searchAround(core, StelGeodesicGrid::nrOfZones(z->level), v, withParallax, diffPos, f, result);
 	}
 	return result;
 }
@@ -1773,7 +1773,7 @@ StelObjectP StarMgr::searchGaia(StarId source_id) const
 		StelObjectP so = z->searchGaiaID(index, source_id, matched);
 		if (matched)
 			return so;
-		so = z->searchGaiaID((StelGeodesicGrid::nrOfZones(z->level) - 1), source_id, matched);
+		so = z->searchGaiaID(StelGeodesicGrid::nrOfZones(z->level), source_id, matched);
 		if (matched)
 			return so;
 	}
@@ -1811,7 +1811,7 @@ QList<StelObjectP> StarMgr::searchWithin(const SphericalRegionP region, const St
 			z->searchWithin(core, zone, region, withParallax, diffPos, hipOnly, maxMag, result);
 		for (GeodesicSearchBorderIterator it1(*geodesic_search_result, z->level); (zone = it1.next()) >= 0;)
 			z->searchWithin(core, zone, region, withParallax, diffPos, hipOnly, maxMag, result);
-		z->searchWithin(core, (StelGeodesicGrid::nrOfZones(z->level) - 1), region, withParallax, diffPos, hipOnly, maxMag, result);
+		z->searchWithin(core, StelGeodesicGrid::nrOfZones(z->level), region, withParallax, diffPos, hipOnly, maxMag, result);
 	}
 	return result;
 }
